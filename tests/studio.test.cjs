@@ -31,7 +31,7 @@ test('catalog filters categories and resets all with announced counts', () => {
   assert.match(doc.querySelector('.filter-count').textContent,/1 project shown/);
   assert.equal(doc.querySelector('[data-filter="Game"]').getAttribute('aria-pressed'),'true');
   doc.querySelector('[data-filter="All"]').click();
-  assert.equal(doc.querySelectorAll('.catalog-grid .project-card:not([hidden])').length,9);
+  assert.equal(doc.querySelectorAll('.catalog-grid .project-card:not([hidden])').length,10);
   dom.window.close();
 });
 test('incomplete inquiry never reaches backend', async () => {
@@ -80,13 +80,15 @@ test('private pages contain no advertising script and public directory is server
     assert.match(html,/no-referrer/);
   }
   const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog.json'),'utf8'));
-  assert.equal(catalog.projects.length,9);
+  assert.equal(catalog.projects.length,10);
   for(const project of catalog.projects){assert.ok(['available','development','paused'].includes(project.status));if(project.url)assert.ok(project.url.startsWith('https://'));}
 });
 
 test('known project inquiries preserve their context in the submitted idea; unknown ids ignored',()=>{
  const known=setup('start',null,'?project=bumper-cars');
  assert.match(known.window.document.querySelector('[name=idea]').value,/Bumper Cars/);known.window.close();
+ const critter=setup('start',null,'?project=critter-care');
+ assert.match(critter.window.document.querySelector('[name=idea]').value,/Critter Care/);critter.window.close();
  const unknown=setup('start',null,'?project=unknown-product');
  assert.equal(unknown.window.document.querySelector('[name=idea]').value,'');unknown.window.close();
 });

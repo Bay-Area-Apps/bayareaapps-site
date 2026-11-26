@@ -42,7 +42,7 @@
     const query = new URLSearchParams(location.search);
     const type = query.get('type');
     if ([...inquiry.elements.projectType.options].some(option => option.value === type)) inquiry.elements.projectType.value = type;
-    const projects = {'paws-help':'Paws & Whiskers Help Line','street-flames':'Street Flames Catering','paws-visits':'Paws & Whiskers Visits','the-block':'The Block','youtube-ai':'YouTube AI','creatorworker':'CreatorWorker','bumper-cars':'Bumper Cars','calculators':'Calculators & Shortcuts','lumen-loom':'Lumen & Loom'};
+    const projects = {'paws-help':'Paws & Whiskers Help Line','critter-care':'Critter Care','street-flames':'Street Flames Catering','paws-visits':'Paws & Whiskers Visits','the-block':'The Block','youtube-ai':'YouTube AI','creatorworker':'CreatorWorker','bumper-cars':'Bumper Cars','calculators':'Calculators & Shortcuts','lumen-loom':'Lumen & Loom'};
     const project = projects[query.get('project')];
     if (project) { inquiry.elements.idea.value = 'I’m interested in ' + project + '.\n\n'; inquiry.elements.idea.placeholder = 'Tell us what you would like to know or build.'; }
     let fingerprint = '', requestId = '', busy = false;

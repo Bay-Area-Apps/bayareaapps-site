@@ -3,10 +3,18 @@
     {
       "id": "paws-help",
       "name": "Paws & Whiskers Help Line",
-      "category": "Website",
+      "category": "App",
       "summary": "Everyday dog-and-cat care education, with private messages and arranged phone support. A real service with a straightforward way to ask for help.",
       "status": "available",
       "url": "https://bayareaapps.com/paws-whiskers/"
+    },
+    {
+      "id": "critter-care",
+      "name": "Critter Care",
+      "category": "App",
+      "summary": "AI pet-care education, profiles, journals, reminders, and visit preparation. The iPhone and iPad app is being updated for App Review.",
+      "status": "development",
+      "url": "https://bayareaapps.com/apps/critter-care/"
     },
     {
       "id": "street-flames",
@@ -49,8 +57,9 @@
       "id": "bumper-cars",
       "name": "Bumper Cars",
       "category": "Game",
-      "summary": "An arcade game project built around driving, arenas, and playful competition. A look at the game-development side of the studio.",
-      "status": "development"
+      "summary": "An arcade driving game with twelve arenas, team modes, offline practice, and Game Center integration.",
+      "status": "available",
+      "url": "https://apps.apple.com/us/app/bumper-cars-sky-arena/id6826625364"
     },
     {
       "id": "calculators",
